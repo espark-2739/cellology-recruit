@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cellology × 台灣·香港 翻譯 & 配音招募</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Violet Palette (ref: 서포터즈 다이어리 poster) ── */
+    --white:        #FFFFFF;
+    --off-white:    #FAF7FF;          /* 최외곽 배경 — 매우 연한 라벤더 */
+    --lavender-bg:  #F2EEFF;          /* 섹션 카드 밝은 배경 */
+    --lavender-mid: #E4D9FF;          /* 포인트 카드 배경 */
+    --violet-pale:  #D4C2FF;          /* 보더, 연 포인트 */
+    --violet:       #9B72E8;          /* 메인 바이올렛 */
+    --violet-mid:   #7B4FD4;          /* 버튼, 강조 */
+    --violet-deep:  #5C30B8;          /* 다크 강조 */
+    --purple-dark:  #3A1A8A;          /* 히어로 다크 */
+    --purple-hero:  #6B3FA0;          /* 히어로 미드 */
+    --text:         #2A1650;          /* 본문 텍스트 */
+    --muted:        #7A6A9A;          /* 서브 텍스트 */
+    --border:       rgba(155,114,232,0.18);
+    --accent:       #FFB3D9;          /* 핑크 액센트 (뷰티 감성) */
+    --accent-warm:  #FF8FC8;          /* 진한 핑크 */
+    --accent-yellow:#FFE066;          /* 노란 포인트 */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* Rounded display font for headings */
+  .hero-title, .section-title, .cta-title, .stat-num, .grid-num {
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    font-weight: 900;
+  }
+
+  /* BG soft bokeh */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(circle at 10% 15%, rgba(180,140,255,0.13) 0%, transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(255,179,217,0.10) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(155,114,232,0.05) 0%, transparent 60%);
+  }
+
+  .deck {
+    width: 100%; max-width: 860px; margin: 0 auto;
+    padding: 52px 20px 100px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  /* ── CARD BASE ── */
+  .card {
+    border-radius: 28px; padding: 48px 52px;
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.55s cubic-bezier(.22,.68,0,1.2), transform 0.55s cubic-bezier(.22,.68,0,1.2);
+  }
+  .card.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── HERO ── */
+  .card-hero {
+    background: linear-gradient(145deg, var(--purple-dark) 0%, var(--purple-hero) 50%, #9B5FCF 100%);
+    color: var(--white); min-height: 480px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 52px; border: none;
+  }
+  .card-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 88% 5%,  rgba(255,179,217,0.28) 0%, transparent 45%),
+      radial-gradient(ellipse at 5%  92%, rgba(180,140,255,0.22) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  /* scallop deco top-right (ref poster) */
+  .card-hero::after {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    box-shadow: 0 0 0 30px rgba(255,255,255,0.025), 0 0 0 60px rgba(255,255,255,0.015);
+    pointer-events: none;
+  }
+
+  .hero-deco {
+    position: absolute; pointer-events: none; opacity: 0.20;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-deco:nth-child(1) { top: 20px;  right: 64px;  font-size: 42px; animation-delay: 0s; }
+  .hero-deco:nth-child(2) { top: 110px; right: 22px;  font-size: 28px; animation-delay: 0.9s; opacity: 0.13; }
+  .hero-deco:nth-child(3) { top: 30px;  left:  52px;  font-size: 26px; animation-delay: 1.6s; opacity: 0.12; }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  .hero-funbadge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px; padding: 6px 16px;
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.90);
+    margin-bottom: 18px; width: fit-content;
+  }
+  .hero-funbadge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); animation: blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title { font-size: clamp(34px, 5.5vw, 56px); line-height: 1.2; margin-bottom: 16px; }
+  .hero-title .accent-pink   { color: var(--accent); }
+  .hero-title .accent-yellow { color: var(--accent-yellow); }
+
+  .hero-sub {
+    font-size: 15px; line-height: 1.85; opacity: 0.72;
+    max-width: 500px; margin-bottom: 28px;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { padding: 7px 16px; border-radius: 50px; font-size: 12px; font-weight: 700; }
+  .pill-ghost  { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.88); border: 1px solid rgba(255,255,255,0.20); }
+  .pill-pink   { background: rgba(255,179,217,0.22); color: #FFB3D9; border: 1px solid rgba(255,179,217,0.38); }
+
+  /* ── CARD VARIANTS ── */
+  .card-white { background: var(--white); border: 1px solid var(--border); }
+
+  .card-lavender {
+    background: linear-gradient(135deg, var(--lavender-bg) 0%, var(--lavender-mid) 100%);
+    border: 1px solid rgba(155,114,232,0.15);
+  }
+
+  .card-violet-soft {
+    background: linear-gradient(135deg, #EDE5FF 0%, #E2D8FF 100%);
+    border: 1px solid rgba(155,114,232,0.18);
+  }
+
+  /* dark violet card (role) */
+  .card-violet {
+    background: linear-gradient(135deg, var(--violet-deep) 0%, var(--purple-dark) 100%);
+    color: var(--white); border: none;
+  }
+  .card-violet::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--violet-pale), transparent);
+  }
+
+  /* CTA */
+  .cta-card {
+    background: linear-gradient(145deg, var(--purple-dark) 0%, var(--purple-hero) 55%, #9B5FCF 100%);
+    color: var(--white); text-align: center;
+    padding: 68px 52px; border-radius: 32px; border: none;
+  }
+  .cta-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 32px;
+    background: radial-gradient(ellipse at 50% -5%, rgba(255,179,217,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── SLIDE TAG ── */
+  .slide-tag {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--muted); text-align: center; opacity: 0.55;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--violet);
+    margin-bottom: 12px; display: block;
+  }
+  .section-title { font-size: clamp(24px, 3.5vw, 36px); line-height: 1.25; margin-bottom: 10px; }
+  .section-sub   { font-size: 14px; line-height: 1.9; color: var(--muted); margin-bottom: 24px; font-family: 'Noto Sans TC', sans-serif; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 14px; border-radius: 50px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 18px;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .badge-violet { background: rgba(155,114,232,0.12); color: var(--violet-mid); border: 1px solid rgba(155,114,232,0.28); }
+  .badge-white  { background: rgba(255,255,255,0.13); color: rgba(255,255,255,0.82); border: 1px solid rgba(255,255,255,0.20); }
+  .badge-pink   { background: rgba(255,143,200,0.14); color: #C0006A; border: 1px solid rgba(255,143,200,0.30); }
+
+  /* ── STAT BOXES ── */
+  .stat-row { display: flex; gap: 12px; margin: 20px 0; }
+  .stat-box {
+    flex: 1; border-radius: 18px; padding: 20px 18px;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-deep) 100%);
+    color: var(--white); text-align: center; position: relative; overflow: hidden;
+  }
+  .stat-box::after {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.07);
+  }
+  .stat-num  { font-size: 26px; line-height: 1; color: var(--accent); margin-bottom: 6px; }
+  .stat-desc { font-size: 11px; opacity: 0.78; line-height: 1.6; font-family: 'Noto Sans TC', sans-serif; }
+
+  /* ── BRAND LINKS ── */
+  .brand-links { display: flex; flex-direction: column; gap: 9px; margin-top: 20px; }
+  .brand-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-radius: 14px; text-decoration: none;
+    transition: all 0.2s; border: 1px solid; font-size: 13px; font-weight: 600;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .brand-link:hover { transform: translateX(5px); box-shadow: 0 4px 16px rgba(155,114,232,0.18); }
+  .brand-link-label { display: flex; align-items: center; gap: 10px; }
+  .brand-link-flag  { font-size: 18px; }
+  .brand-link-arrow { font-size: 14px; opacity: 0.45; }
+  .bl-kr { background: rgba(155,114,232,0.07); border-color: rgba(155,114,232,0.22); color: var(--violet-mid); }
+  .bl-tw { background: rgba(123,79,212,0.07);  border-color: rgba(123,79,212,0.20);  color: var(--violet-deep); }
+  .bl-hk { background: rgba(58,26,138,0.05);   border-color: rgba(58,26,138,0.15);   color: var(--purple-dark); }
+  .bl-olit{ background: rgba(155,114,232,0.05); border-color: rgba(155,114,232,0.18); color: var(--violet); }
+
+  /* ── LANG CARDS ── */
+  .lang-row { display: flex; gap: 12px; margin-top: 20px; }
+  .lang-card {
+    flex: 1; border-radius: 18px; padding: 22px 16px; text-align: center;
+    border: 1.5px solid rgba(155,114,232,0.20); background: rgba(255,255,255,0.80);
+    transition: transform 0.2s;
+  }
+  .lang-card:hover { transform: translateY(-3px); }
+  .lang-flag { font-size: 38px; margin-bottom: 10px; display: block; }
+  .lang-name { font-size: 14px; font-weight: 900; color: var(--text); margin-bottom: 4px; font-family: 'Nunito','Noto Sans TC',sans-serif; }
+  .lang-sub  { font-size: 12px; color: var(--muted); font-family: 'Noto Sans TC', sans-serif; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 16px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.7; font-family: 'Noto Sans TC', sans-serif; }
+  .check-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; font-size: 11px; font-weight: 900;
+    background: var(--violet); color: var(--white); font-family: 'Nunito', sans-serif;
+  }
+
+  /* ── MEME STRIP ── */
+  .meme-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .meme-tag {
+    padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    background: rgba(155,114,232,0.10); color: var(--violet-mid);
+    border: 1px solid rgba(155,114,232,0.18); font-family: 'Noto Sans TC', sans-serif;
+  }
+
+  /* ── ROLE GRID ── */
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 24px; }
+  .grid-item { border-radius: 18px; padding: 22px 16px; }
+  .grid-light { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12); }
+  .grid-soft  { background: rgba(255,255,255,0.68); border: 1px solid rgba(155,114,232,0.14); }
+  .grid-num      { font-size: 32px; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+  .grid-num-violet { color: var(--violet); }
+  .grid-label    { font-size: 12px; line-height: 1.7; font-family: 'Noto Sans TC', sans-serif; }
+
+  /* ── BENEFIT ROWS ── */
+  .benefit-list { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+  .benefit-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 18px; border-radius: 18px;
+    background: rgba(255,255,255,0.80); border: 1px solid rgba(155,114,232,0.12);
+    transition: transform 0.18s;
+  }
+  .benefit-row:hover { transform: translateX(4px); }
+  .benefit-icon {
+    font-size: 22px; flex-shrink: 0; width: 44px; height: 44px;
+    border-radius: 14px; background: rgba(155,114,232,0.10);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .benefit-text strong { display: block; font-size: 14px; font-weight: 900; margin-bottom: 3px; color: var(--text); font-family: 'Nunito','Noto Sans TC',sans-serif; }
+  .benefit-text span   { font-size: 13px; color: var(--muted); line-height: 1.65; font-family: 'Noto Sans TC', sans-serif; }
+
+  /* ── FUN CALLOUT ── */
+  .fun-callout {
+    margin-top: 20px; border-radius: 18px; padding: 18px 22px;
+    background: linear-gradient(135deg, rgba(255,179,217,0.12) 0%, rgba(212,194,255,0.12) 100%);
+    border: 1.5px dashed rgba(255,143,200,0.45);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .fun-callout-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .fun-callout-text { font-size: 14px; line-height: 1.8; color: var(--text); font-family: 'Noto Sans TC', sans-serif; }
+  .fun-callout-text strong { color: var(--violet-mid); font-weight: 900; font-family: 'Nunito','Noto Sans TC',sans-serif; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    border-left: 3px solid var(--violet); padding: 16px 20px;
+    background: rgba(155,114,232,0.07); border-radius: 0 16px 16px 0; margin-top: 20px;
+  }
+  .highlight-box p { font-size: 14px; line-height: 1.85; font-style: italic; color: var(--violet-deep); font-family: 'Noto Sans TC', sans-serif; }
+
+  /* ── CTA ── */
+  .cta-title { font-size: clamp(26px, 4.5vw, 46px); line-height: 1.25; margin-bottom: 14px; position: relative; }
+  .cta-title .accent { color: var(--accent); }
+  .cta-sub { font-size: 15px; opacity: 0.65; max-width: 420px; margin: 0 auto 34px; line-height: 1.9; position: relative; font-family: 'Noto Sans TC', sans-serif; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 38px; border-radius: 50px;
+    font-size: 15px; font-weight: 900; text-decoration: none;
+    cursor: pointer; transition: all 0.22s; border: none; position: relative;
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+  }
+  .btn-main {
+    background: linear-gradient(135deg, var(--accent-warm) 0%, var(--accent) 100%);
+    color: #3A1A8A;
+    box-shadow: 0 4px 22px rgba(255,143,200,0.40);
+  }
+  .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,143,200,0.55); filter: brightness(1.05); }
+
+  .footer-links {
+    margin-top: 40px; padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative;
+  }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.40); text-decoration: none; letter-spacing: 0.4px; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.72); }
+  .footer-sep { color: rgba(255,255,255,0.15); font-size: 12px; }
+
+  .footer { text-align: center; font-size: 12px; color: var(--muted); opacity: 0.50; padding: 20px 0 0; font-family: 'Noto Sans TC', sans-serif; }
+
+  @media (max-width: 640px) {
+    .deck    { padding: 32px 14px 72px; gap: 16px; }
+    .card    { padding: 32px 24px; }
+    .card-hero { padding: 32px 24px; min-height: 380px; }
+    .grid-3  { grid-template-columns: 1fr; gap: 10px; }
+    .lang-row { flex-direction: column; }
+    .cta-card { padding: 44px 24px; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ① HERO -->
+  <div class="card card-hero" data-delay="0">
+    <span class="hero-deco">💜</span>
+    <span class="hero-deco">✨</span>
+    <span class="hero-deco">🎙️</span>
+
+    <div class="hero-funbadge"><span class="dot"></span>現正招募中</div>
+
+    <h1 class="hero-title">
+      用你的語言<br>
+      傳遞 <span class="accent-pink">K-Beauty</span> 魅力<br>
+      <span class="accent-yellow">還能賺錢</span> 💸
+    </h1>
+    <p class="hero-sub">
+      我們正在尋找台灣・香港母語人士！<br>
+      在韓國期間，用自己的語言累積 K-Beauty 實務經驗，同時獲得收入。<br>
+      加入 Cellology 廣告翻譯 &amp; 配音夥伴計畫！
+    </p>
+    <div class="pills">
+      <span class="pill pill-pink">繁體中文母語者</span>
+      <span class="pill pill-ghost">韓語中級以上</span>
+      <span class="pill pill-ghost">台灣 · 香港</span>
+    </div>
+  </div>
+
+  <!-- ② ABOUT -->
+  <p class="slide-tag">About</p>
+  <div class="card card-white" data-delay="80">
+    <span class="eyebrow">Cellology × OLIT</span>
+    <h2 class="section-title">成立 5 年，成長 4,400% 的<br>K-Beauty 品牌</h2>
+    <p class="section-sub">
+      Cellology 是 OLIT 旗下的護膚品牌，成立僅 5 年便創下<strong style="color:var(--violet-mid)">累計成長率 4,400%</strong>、<strong style="color:var(--violet-mid)">年均營收成長率 250%</strong> 的亮眼成績。<br>
+      從韓國出發，正快速拓展至台灣・香港市場，透過 Meta（Facebook・Instagram）廣告及多元在地渠道，直接與當地消費者溝通。
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">4,400%</div>
+        <div class="stat-desc">成立 5 年<br>累計成長率</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">250%</div>
+        <div class="stat-desc">年均<br>營收成長率</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">🌏</div>
+        <div class="stat-desc">韓國→台灣・香港<br>持續全球擴張中</div>
+      </div>
+    </div>
+
+    <div class="brand-links">
+      <a class="brand-link bl-kr" href="https://cellology.co.kr/olit/html/brand.html" target="_blank">
+        <span class="brand-link-label"><span class="brand-link-flag">🇰🇷</span> 韓國官網 — cellology.co.kr</span>
+        <span class="brand-link-arrow">↗</span>
+      </a>
+      <a class="brand-link bl-tw" href="https://shopee.tw/cellology?categoryId=100630&entryPoint=ShopByPDP&itemId=27075769037" target="_blank">
+        <span class="brand-link-label"><span class="brand-link-flag">🇹🇼</span> 台灣 — shopee.tw/cellology</span>
+        <span class="brand-link-arrow">↗</span>
+      </a>
+      <a class="brand-link bl-hk" href="https://www.cellology.hk/?locale=zh-hant" target="_blank">
+        <span class="brand-link-label"><span class="brand-link-flag">🇭🇰</span> 香港 — cellology.hk</span>
+        <span class="brand-link-arrow">↗</span>
+      </a>
+      <a class="brand-link bl-olit" href="https://www.olit.kr/ko/home" target="_blank">
+        <span class="brand-link-label"><span class="brand-link-flag">🏢</span> OLIT 官網 — olit.kr</span>
+        <span class="brand-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ③ 모집 대상 -->
+  <p class="slide-tag">Who We're Looking For</p>
+  <div class="card card-lavender" data-delay="80">
+    <span class="badge badge-violet">👀 我們在找這樣的你</span>
+    <h2 class="section-title">對 SNS 梗圖超有感？<br>你就是我們要的人！</h2>
+    <p class="section-sub">對流行趨勢敏銳、懂得在地感性的你——條件符合就別傳 DM 了，直接來報名！</p>
+
+    <div class="lang-row">
+      <div class="lang-card">
+        <span class="lang-flag">🇹🇼</span>
+        <div class="lang-name">台灣出身</div>
+        <div class="lang-sub">繁體中文 & 台灣國語母語者</div>
+      </div>
+      <div class="lang-card">
+        <span class="lang-flag">🇭🇰</span>
+        <div class="lang-name">香港出身</div>
+        <div class="lang-sub">繁體中文 & 廣東話母語者</div>
+      </div>
+    </div>
+
+    <ul class="checklist">
+      <li>
+        <span class="check-icon">✓</span>
+        <span>目前居住在韓國的朋友<br><small style="color:var(--muted)">(語言學校學員、交換學生、居留者均歡迎 🙌)</small></span>
+      </li>
+      <li><span class="check-icon">✓</span><span>韓語中級以上（可閱讀・理解韓文內容）</span></li>
+      <li><span class="check-icon">✓</span><span>能以繁體中文寫作，並進行母語配音</span></li>
+      <li><span class="check-icon">✓</span><span>對 SNS 趨勢・梗圖有感的朋友優先錄取 😎</span></li>
+    </ul>
+
+    <div class="meme-strip">
+      <span class="meme-tag">#TikTok達人</span>
+      <span class="meme-tag">#Reels高手</span>
+      <span class="meme-tag">#在地化職人</span>
+      <span class="meme-tag">#K-Beauty粉</span>
+      <span class="meme-tag">#內容創作者志望</span>
+    </div>
+  </div>
+
+  <!-- ④ 업무 내용 -->
+  <p class="slide-tag">Role</p>
+  <div class="card card-violet" data-delay="80">
+    <span class="badge badge-white">📋 工作內容</span>
+    <h2 class="section-title" style="color:var(--white)">具體在做什麼呢？</h2>
+    <p style="font-size:14px;opacity:0.55;margin-bottom:22px;line-height:1.9;font-family:'Noto Sans TC',sans-serif;">
+      主要負責在台灣・香港 Meta（Facebook・Instagram）上刊登的廣告素材製作。
+    </p>
+    <div class="grid-3">
+      <div class="grid-item grid-light">
+        <div class="grid-num">01</div>
+        <div style="font-size:13px;font-weight:900;color:var(--white);margin-bottom:6px;font-family:'Nunito','Noto Sans TC',sans-serif;">廣告翻譯</div>
+        <div class="grid-label" style="color:rgba(255,255,255,0.52);">將韓語廣告文案<br>翻譯為繁體中文</div>
+      </div>
+      <div class="grid-item grid-light">
+        <div class="grid-num">02</div>
+        <div style="font-size:13px;font-weight:900;color:var(--white);margin-bottom:6px;font-family:'Nunito','Noto Sans TC',sans-serif;">配音錄製</div>
+        <div class="grid-label" style="color:rgba(255,255,255,0.52);">為影片廣告<br>錄製母語旁白</div>
+      </div>
+      <div class="grid-item grid-light">
+        <div class="grid-num">03</div>
+        <div style="font-size:13px;font-weight:900;color:var(--white);margin-bottom:6px;font-family:'Nunito','Noto Sans TC',sans-serif;">在地化校對</div>
+        <div class="grid-label" style="color:rgba(255,255,255,0.52);">調整為台灣・香港<br>在地感性的表達方式</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 왜 이 일인가 -->
+  <p class="slide-tag">Why This?</p>
+  <div class="card card-violet-soft" data-delay="80">
+    <span class="badge badge-violet">🔥 為什麼這份經驗很特別</span>
+    <h2 class="section-title">韓語進步、作品集滿滿<br>還能賺錢——一石三鳥 🐦</h2>
+
+    <div class="fun-callout">
+      <span class="fun-callout-icon">💰</span>
+      <div class="fun-callout-text">
+        在韓國期間，<strong>用自己的語言累積 K-Beauty 實務經驗</strong>，同時還能獲得實際收入。<br>
+        上語言學校的同時兼做翻譯？完全沒問題！
+      </div>
+    </div>
+
+    <div class="benefit-list">
+      <div class="benefit-row">
+        <div class="benefit-icon">🌏</div>
+        <div class="benefit-text">
+          <strong>活生生的韓語實戰練習</strong>
+          <span>透過翻譯行銷文案，自然而然地掌握廣告・電商韓語的使用方式。</span>
+        </div>
+      </div>
+      <div class="benefit-row">
+        <div class="benefit-icon">💼</div>
+        <div class="benefit-text">
+          <strong>全球行銷實務作品集</strong>
+          <span>實際刊登的廣告素材就是你的作品集——畢業後可直接放上履歷表！</span>
+        </div>
+      </div>
+      <div class="benefit-row">
+        <div class="benefit-icon">📱</div>
+        <div class="benefit-text">
+          <strong>SNS 趨勢感 × 品牌實戰經驗</strong>
+          <span>把你對梗圖・Reels・短影音的直覺，直接應用在真實廣告中的難得機會。</span>
+        </div>
+      </div>
+      <div class="benefit-row">
+        <div class="benefit-icon">🎙️</div>
+        <div class="benefit-text">
+          <strong>配音 & 在地化職涯起點</strong>
+          <span>官方品牌廣告的配音經驗，在媒體・內容領域同樣是極大的資產！</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ K뷰티 확장성 -->
+  <p class="slide-tag">Industry Context</p>
+  <div class="card card-lavender" data-delay="80">
+    <span class="badge badge-pink">📈 K-Beauty × 全球</span>
+    <h2 class="section-title">K-Beauty 正是最佳時機</h2>
+    <p class="section-sub">
+      隨著韓流內容席捲全球，K-Beauty 正在台灣・香港・東南亞全面擴散。<br>
+      懂在地語言與文化的人，在這波浪潮中比任何時候都更重要。
+    </p>
+    <div class="grid-3">
+      <div class="grid-item grid-soft">
+        <div class="grid-num grid-num-violet">🇹🇼</div>
+        <div class="grid-label" style="color:var(--muted);">台灣消費者<br>積極接受 K-Beauty</div>
+      </div>
+      <div class="grid-item grid-soft">
+        <div class="grid-num grid-num-violet">🇭🇰</div>
+        <div class="grid-label" style="color:var(--muted);">香港韓國護膚品<br>進口量持續增加</div>
+      </div>
+      <div class="grid-item grid-soft">
+        <div class="grid-num grid-num-violet">🚀</div>
+        <div class="grid-label" style="color:var(--muted);">全球 K-Beauty 市場<br>年均兩位數成長</div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <p>「能夠用在地語言傳遞品牌故事的人，正是這個時代最關鍵的創作者。」</p>
+    </div>
+  </div>
+
+  <!-- ⑦ CTA -->
+  <div class="card cta-card" data-delay="80">
+    <h2 class="cta-title">
+      就從現在開始<br>
+      <span class="accent">與 Cellology 一起出發</span> 💜
+    </h2>
+    <p class="cta-sub">
+      韓語升級 · 打造品牌知名度 · 賺到收入<br>
+      Cellology 的全球旅程，需要你的聲音。
+    </p>
+    <div class="cta-buttons">
+      <a class="btn btn-main" href="https://forms.gle/LYSQZTEzKaoLkcFv7" target="_blank">
+        立即報名 ✍️
+      </a>
+    </div>
+    <div class="footer-links">
+      <a href="https://cellology.co.kr/olit/html/brand.html" target="_blank">🇰🇷 Korea</a>
+      <span class="footer-sep">·</span>
+      <a href="https://shopee.tw/cellology?categoryId=100630&entryPoint=ShopByPDP&itemId=27075769037" target="_blank">🇹🇼 Taiwan</a>
+      <span class="footer-sep">·</span>
+      <a href="https://www.cellology.hk/?locale=zh-hant" target="_blank">🇭🇰 Hong Kong</a>
+    </div>
+  </div>
+
+  <p class="footer">© Cellology · 招募資訊</p>
+
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card[data-delay]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay || 0);
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  cards.forEach(card => observer.observe(card));
+  setTimeout(() => {
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        const delay = parseInt(card.dataset.delay || 0);
+        setTimeout(() => card.classList.add('visible'), delay);
+      }
+    });
+  }, 100);
+</script>
+</body>
+</html>
